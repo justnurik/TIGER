@@ -1,0 +1,28 @@
+group: beauty_h5
+dataset: data/beauty
+defaults:
+  module: tigerrec.cli
+  subcommand: tiger-dec
+  d: 256
+  layers: 6
+  heads: 8
+  max_len: 20
+  bs: 256
+  steps: 60000
+  eval_every: 2000
+  val_users: 5000
+  val_beam: 20
+  beam: 50
+  patience: 6
+
+experiments:
+  - name: "loo_tiger_h5_dec__p{dropout}_lr{lr}"
+    result: "results/loo_tiger_h5_dec__p{dropout}_lr{lr}_constrained.json"
+    params:
+      data: "{dataset}"
+      split: loo
+      sids: sids/loo_base.npy
+      name: "tiger_h5_dec__p{dropout}_lr{lr}"
+    grid:
+      dropout: ["0.1", "0.2", "0.3"]
+      lr: ["0.001", "0.0003"]

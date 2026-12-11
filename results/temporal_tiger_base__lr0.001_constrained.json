@@ -1,0 +1,76 @@
+{
+ "name": "temporal_tiger_base__lr0.001_constrained",
+ "n_users": 5385,
+ "Recall@5": 0.015041782729805013,
+ "NDCG@5": 0.009023887623746035,
+ "Recall@10": 0.02544103992571959,
+ "NDCG@10": 0.012352433508338609,
+ "head": {
+  "share": 0.24586815227483752,
+  "Recall@5": 0.05060422960725076,
+  "NDCG@5": 0.03071043051023907,
+  "Recall@10": 0.08383685800604229,
+  "NDCG@10": 0.04126733101543665
+ },
+ "tail": {
+  "share": 0.7541318477251625,
+  "Recall@5": 0.003447426742181729,
+  "NDCG@5": 0.0019534658602107556,
+  "Recall@10": 0.006402363949766067,
+  "NDCG@10": 0.0029253652248129223
+ },
+ "val_NDCG@10": 0.01660805803420549,
+ "train_s": 5678.8,
+ "params": 4814592,
+ "args": {
+  "data": "data/beauty",
+  "split": "temporal",
+  "sids": "sids/temporal_base.npy",
+  "name": "tiger_base__lr0.001",
+  "d": 128,
+  "d_kv": 64,
+  "d_ff": 1024,
+  "layers": 4,
+  "heads": 6,
+  "dropout": 0.1,
+  "max_len": 20,
+  "lr": 0.001,
+  "wd": 0.01,
+  "warmup": 1000,
+  "decay_from": 10000,
+  "bs": 256,
+  "steps": 200000,
+  "eval_every": 5000,
+  "val_users": 5000,
+  "val_beam": 20,
+  "beam": 50,
+  "patience": 6,
+  "seed": 0
+ },
+ "tokenizer": {
+  "recon_mse": 0.06494352966547012,
+  "usage": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "in_collision": 0.03842657631600694,
+  "max_group": 4,
+  "args": {
+   "data": "data/beauty",
+   "split": "temporal",
+   "method": "rqvae",
+   "collab": null,
+   "alpha": 0.5,
+   "collision": "arbitrary",
+   "from_codes": null,
+   "levels": 3,
+   "k": 256,
+   "epochs": 3000,
+   "seed": 0,
+   "out": "sids/temporal_base.npy"
+  }
+ },
+ "invalid@10": 0.0,
+ "infer_s": 8.7
+}

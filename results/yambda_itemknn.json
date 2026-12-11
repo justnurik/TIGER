@@ -1,0 +1,8 @@
+{
+ "name": "yambda_itemknn",
+ "n_users": 4567,
+ "Recall@5": 0.0186,
+ "NDCG@5": 0.0613,
+ "Recall@10": 0.0321,
+ "NDCG@10": 0.0597
+}

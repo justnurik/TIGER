@@ -1,0 +1,76 @@
+{
+ "name": "loo_tiger_base__lr0.0003_constrained",
+ "n_users": 22363,
+ "Recall@5": 0.03885882931628136,
+ "NDCG@5": 0.026527022714038423,
+ "Recall@10": 0.05777400169923534,
+ "NDCG@10": 0.032586599566430514,
+ "head": {
+  "share": 0.3401600858561016,
+  "Recall@5": 0.08899697646904167,
+  "NDCG@5": 0.06142296685906906,
+  "Recall@10": 0.12896016826607073,
+  "NDCG@10": 0.07424850213992747
+ },
+ "tail": {
+  "share": 0.6598399141438984,
+  "Recall@5": 0.013011656275413392,
+  "NDCG@5": 0.008537496615417662,
+  "Recall@10": 0.021076172404445648,
+  "NDCG@10": 0.011109092594582363
+ },
+ "val_NDCG@10": 0.049623037143840254,
+ "train_s": 5055.6,
+ "params": 4814720,
+ "args": {
+  "data": "data/beauty",
+  "split": "loo",
+  "sids": "sids/loo_base.npy",
+  "name": "tiger_base__lr0.0003",
+  "d": 128,
+  "d_kv": 64,
+  "d_ff": 1024,
+  "layers": 4,
+  "heads": 6,
+  "dropout": 0.1,
+  "max_len": 20,
+  "lr": 0.0003,
+  "wd": 0.01,
+  "warmup": 1000,
+  "decay_from": 10000,
+  "bs": 256,
+  "steps": 200000,
+  "eval_every": 5000,
+  "val_users": 5000,
+  "val_beam": 20,
+  "beam": 50,
+  "patience": 6,
+  "seed": 0
+ },
+ "tokenizer": {
+  "recon_mse": 0.06505177915096283,
+  "usage": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "in_collision": 0.03908767870423932,
+  "max_group": 5,
+  "args": {
+   "data": "data/beauty",
+   "split": "loo",
+   "method": "rqvae",
+   "collab": null,
+   "alpha": 0.5,
+   "collision": "arbitrary",
+   "from_codes": null,
+   "levels": 3,
+   "k": 256,
+   "epochs": 3000,
+   "seed": 0,
+   "out": "sids/loo_base.npy"
+  }
+ },
+ "invalid@10": 0.0,
+ "infer_s": 35.6
+}

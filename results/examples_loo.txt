@@ -1,0 +1,42 @@
+=== Example 1 (user 96, SASRec rank=2, TIGER rank=1) ===
+History (last 4):
+  - [9960] Title: Remington CI95AC/2 Tstudio Salon Collection Pearl Digital Ceramic Curling Wand, 1/2 Inch - 1 Inch. Brand: Remington
+  - [4166] Title: Axe Energizing Face Wash, Boost, 5 Ounce. Brand: AXE
+  - [1740] Title: Hydroxatone Revitalizing Microdermabrasion, 1.7 oz.. Brand: Hydroxatone
+  - [9622] Title: Axe Face Hydrator and Post Shave Gel, Chilled, Cooling, 3.3 Ounce. Brand: AXE
+Ground truth: [3486] Title: Axe Wet Shine Gel Clean Cut Look, 3.2 Ounce. Brand: AXE
+TIGER top-5:
+  1. [3486] Title: Axe Wet Shine Gel Clean Cut Look, 3.2 Ounce. Brand: AXE <-- HIT
+  2. [6520] Title: Dove Men+Care Sensitive + Face Lotion 1.69 FL.Oz.. Brand: Dove
+  3. [5022] Title: Dove Men+Care Sensitive + Face Wash, 5 Ounces. Brand: Dove
+  4. [5048] Title: Axe Gravity Defying Dust Messy Look, 0.035 Ounce. Brand: AXE
+  5. [1531] Title: Dove Men+Care Hydrate + Shave Gel. Brand: Dove
+
+=== Example 2 (user 35, SASRec rank=1, TIGER rank=0) ===
+History (last 4):
+  - [8255] Title: CLEAR Men Scalp and Hair 2 in 1 Shampoo and Conditioner, Ocean Mineral Hydration, 12.9 Ounce. Brand: CLEAR
+  - [2796] Title: Suave Professionals Men 2 In 1 Anti Dandruff Classic Clean Shampoo and Conditioner, 12.6 Ounce. Brand: Suave
+  - [10408] Title: Baza Moisture Barrier Antifungal Cream 5oz. Brand: Coloplast
+  - [10671] Title: Revlon Rose Gold Professional Curling Iron, 1 Inch. Brand: Revlon
+Ground truth: [3899] Title: Remington Products CI97M1A Ultimate Stylist Teardrop Wand. Brand: 
+TIGER top-5:
+  1. [6637] Title: Toni&amp;Guy Cleanse Shampoo for Damaged Hair, 8.5 Fluid Ounce. Brand: Toni &amp; Guy
+  2. [11430] Title: Designer Whey Fit and Trim Premium Protein Powder with Soy, French Vanilla, 10 Ounce. Brand: Designer Whey
+  3. [835] Title: Suave Professionals Natural Infusion Macadamia Oil and White Orchid Conditioner, 12.6 Ounce. Brand: Suave
+  4. [2192] Title: Suave Professionals Natural Infusion Macadamia Oil and White Orchid Light Oil Spray, 3 Ounce. Brand: Suave
+  5. [4254] Title: Axe Styling Spiked Up Look Gel, 6 Ounce. Brand: AXE
+
+=== Example 3 (user 8, SASRec rank=0, TIGER rank=2) ===
+History (last 4):
+  - [5318] Title: Cococare 100% Vitamin E Oil, 1 Ounce. Brand: Cococare
+  - [250] Title: Queen Helene The Original Mint Julep Masque 340g/12oz. Brand: Queen Helene
+  - [339] Title: Bumble and Bumble Styling Lotion (8 Ounces). Brand: Bumble and Bumble
+  - [821] Title: Neutrogena Microdermabrasion System. Brand: Neutrogena
+Ground truth: [5616] Title: NOW Solutions Castor Oil, 100 % Pure, 16 ounce. Brand: Now Foods
+TIGER top-5:
+  1. [4319] Title: One N' Only Argan Oil Moisture Repair Shampoo, 12 Ounce. Brand: one &#39;n only
+  2. [5616] Title: NOW Solutions Castor Oil, 100 % Pure, 16 ounce. Brand: Now Foods <-- HIT
+  3. [990] Title: Cantu Shea Butter Leave In Conditioning Repair Cream, 16 Ounce (Pack of 2). Brand: Cantu
+  4. [2525] Title: HSI PROFESSIONAL Argan Oil LEAVE IN CONDITIONER flat iron thermal protector leaves hair silky and shiny 4oz BOTTLE. Brand: HSI PROFESSIONAL
+  5. [930] Title: BaByliss Pro BABP2800 Porcelain Ceramic 2000-Watt Dryer, Black. Brand: BaBylissPRO
+

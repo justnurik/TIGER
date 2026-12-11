@@ -1,0 +1,27 @@
+group: beauty_prep
+dataset: data/beauty
+stages:
+  - name: tests
+    module: pytest
+    args: ["-q", "tests"]
+  - name: prepare_beauty
+    module: tigerrec.cli
+    positional: [prep-amazon]
+    skip_if_exists: "{dataset}/interactions.npz"
+    params:
+      category: Beauty
+      out: "{dataset}"
+  - name: embed_beauty
+    module: tigerrec.cli
+    positional: [embed]
+    skip_if_exists: "{dataset}/emb.npy"
+    params:
+      data: "{dataset}"
+      model: sentence-transformers/sentence-t5-base
+  - name: baselines
+    module: tigerrec.cli
+    positional: [baselines]
+    grid:
+      split: [loo, temporal]
+    params:
+      data: "{dataset}"

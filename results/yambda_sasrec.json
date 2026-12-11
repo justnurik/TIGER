@@ -1,0 +1,11 @@
+{
+ "name": "yambda_sasrec",
+ "n_users": 4567,
+ "Recall@5": 0.0448,
+ "NDCG@5": 0.1121,
+ "Recall@10": 0.0663,
+ "NDCG@10": 0.1078,
+ "val_NDCG@10": 0.1084,
+ "n_neg": 4096,
+ "steps": 30000
+}

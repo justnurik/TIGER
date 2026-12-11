@@ -1,0 +1,79 @@
+{
+ "name": "temporal_tiger_paper",
+ "n_users": 5385,
+ "Recall@5": 0.008913649025069638,
+ "NDCG@5": 0.005849922548893753,
+ "Recall@10": 0.013556174558960075,
+ "NDCG@10": 0.007365325761732044,
+ "head": {
+  "share": 0.24549675023212628,
+  "Recall@5": 0.028744326777609682,
+  "NDCG@5": 0.019827628916278137,
+  "Recall@10": 0.04311649016641452,
+  "NDCG@10": 0.024527073009705053
+ },
+ "tail": {
+  "share": 0.7545032497678738,
+  "Recall@5": 0.002461235540241201,
+  "NDCG@5": 0.0013019216092722513,
+  "Recall@10": 0.0039379768643859215,
+  "NDCG@10": 0.0017813164430462664
+ },
+ "val_NDCG@10": 0.013362271711230278,
+ "time_to_best_s": 1627.7,
+ "params": 4814464,
+ "args": {
+  "sids": "sids/temporal_paper20k.npy",
+  "data": "data/beauty",
+  "split": "temporal",
+  "name": "tiger_paper",
+  "d": 128,
+  "d_kv": 64,
+  "d_ff": 1024,
+  "layers": 4,
+  "heads": 6,
+  "dropout": 0.1,
+  "max_len": 20,
+  "lr": 0.01,
+  "wd": 0.0,
+  "opt": "adafactor",
+  "warmup": 1000,
+  "decay_from": 10000,
+  "bs": 256,
+  "steps": 200000,
+  "eval_every": 5000,
+  "val_users": 5000,
+  "val_beam": 20,
+  "beam": 50,
+  "patience": 6,
+  "seed": 0
+ },
+ "tokenizer": {
+  "recon_mse": 0.1600312441587448,
+  "usage": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "in_collision": 0.010329724816130897,
+  "max_group": 3,
+  "args": {
+   "out": "sids/temporal_paper20k.npy",
+   "data": "data/beauty",
+   "split": "temporal",
+   "method": "rqvae",
+   "collab": null,
+   "alpha": 0.5,
+   "collision": "arbitrary",
+   "from_codes": null,
+   "levels": 3,
+   "k": 256,
+   "epochs": 20000,
+   "lr": 0.4,
+   "opt": "adagrad",
+   "seed": 0
+  }
+ },
+ "invalid@10": 0.0005385329619312907,
+ "infer_s": 2.4
+}

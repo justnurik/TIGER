@@ -1,0 +1,32 @@
+group: yambda_50m
+dataset: data/yambda_proc
+raw_dir: data/yambda
+
+phases:
+  - name: prep_and_baselines
+    sequential: true
+    experiments:
+      - name: yambda_prep
+        module: tigerrec.cli
+        positional: [yambda, prep]
+        result: "{dataset}/interactions.npz"
+        params: {raw: "{raw_dir}", data: "{dataset}"}
+      - name: yambda_baselines
+        module: tigerrec.cli
+        positional: [yambda, baselines]
+        result: results/yambda_itemknn.json
+        params: {data: "{dataset}"}
+
+  - name: neural_models
+    slots: 1
+    experiments:
+      - name: yambda_sasrec
+        module: tigerrec.cli
+        positional: [yambda, sasrec]
+        result: results/yambda_sasrec.json
+        params: {data: "{dataset}"}
+      - name: yambda_tiger
+        module: tigerrec.cli
+        positional: [yambda, tiger]
+        result: results/yambda_tiger.json
+        params: {data: "{dataset}"}

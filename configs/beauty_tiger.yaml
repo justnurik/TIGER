@@ -1,0 +1,80 @@
+group: beauty_tiger
+dataset: data/beauty
+defaults:
+  d: 128
+  d_kv: 64
+  d_ff: 1024
+  layers: 4
+  heads: 6
+  dropout: 0.1
+  max_len: 20
+  bs: 256
+  steps: 200000
+  eval_every: 5000
+  val_users: 5000
+  val_beam: 20
+  beam: 50
+  patience: 6
+
+phases:
+  - name: tokenizers_stage1
+    experiments:
+      - name: sids_loo_base
+        module: tigerrec.cli
+        positional: [tokenize]
+        result: sids/loo_base.npy
+        params: {data: "{dataset}", split: loo, method: rqvae, out: sids/loo_base.npy}
+      - name: sids_loo_random
+        module: tigerrec.cli
+        positional: [tokenize]
+        result: sids/loo_random.npy
+        params: {data: "{dataset}", split: loo, method: random, out: sids/loo_random.npy}
+      - name: sids_loo_h1_rqkmeans
+        module: tigerrec.cli
+        positional: [tokenize]
+        result: sids/loo_h1_rqkmeans.npy
+        params: {data: "{dataset}", split: loo, method: rqkmeans, out: sids/loo_h1_rqkmeans.npy}
+      - name: sids_loo_h2_collab
+        module: tigerrec.cli
+        positional: [tokenize]
+        result: sids/loo_h2_collab.npy
+        params: {data: "{dataset}", split: loo, method: rqvae, collab: "{best_loo_sasrec_items}", out: sids/loo_h2_collab.npy}
+      - name: sids_temporal_base
+        module: tigerrec.cli
+        positional: [tokenize]
+        result: sids/temporal_base.npy
+        params: {data: "{dataset}", split: temporal, method: rqvae, out: sids/temporal_base.npy}
+
+  - name: tokenizers_stage2
+    slots: 1
+    experiments:
+      - name: sids_loo_h3_pop
+        module: tigerrec.cli
+        positional: [tokenize]
+        result: sids/loo_h3_pop.npy
+        params:
+          data: "{dataset}"
+          split: loo
+          from_codes: sids/loo_base.npy
+          collision: pop
+          out: sids/loo_h3_pop.npy
+
+  - name: train_tiger
+    experiments:
+      - name: "{split}_tiger_{_variant}__lr{lr}"
+        module: tigerrec.cli
+        positional: [tiger]
+        result: "results/{split}_tiger_{_variant}__lr{lr}_constrained.json"
+        params:
+          data: "{dataset}"
+          sids: "sids/{split}_{_variant}.npy"
+          name: "tiger_{_variant}__lr{lr}"
+        grid:
+          split_variant:
+            - {split: loo, _variant: base}
+            - {split: loo, _variant: h1_rqkmeans}
+            - {split: loo, _variant: h2_collab}
+            - {split: temporal, _variant: base}
+            - {split: loo, _variant: random}
+            - {split: loo, _variant: h3_pop}
+          lr: ["0.001", "0.0003"]

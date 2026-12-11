@@ -1,0 +1,73 @@
+group: beauty_paper_exact
+dataset: data/beauty
+defaults:
+  d: 128
+  d_kv: 64
+  d_ff: 1024
+  layers: 4
+  heads: 6
+  dropout: 0.1
+  max_len: 20
+  bs: 256
+  steps: 200000
+  eval_every: 5000
+  val_users: 5000
+  val_beam: 20
+  beam: 50
+  patience: 6
+  opt: adafactor
+  lr: 0.01
+  wd: 0.0
+  warmup: 1000
+  decay_from: 10000
+
+phases:
+  - name: rqvae_paper_20k
+    slots: 2
+    experiments:
+      - name: sids_loo_paper20k
+        module: tigerrec.cli
+        positional: [tokenize]
+        result: sids/loo_paper20k.npy
+        params:
+          data: "{dataset}"
+          split: loo
+          method: rqvae
+          epochs: 20000
+          opt: adagrad
+          lr: 0.4
+          out: sids/loo_paper20k.npy
+      - name: sids_temporal_paper20k
+        module: tigerrec.cli
+        positional: [tokenize]
+        result: sids/temporal_paper20k.npy
+        params:
+          data: "{dataset}"
+          split: temporal
+          method: rqvae
+          epochs: 20000
+          opt: adagrad
+          lr: 0.4
+          out: sids/temporal_paper20k.npy
+
+  - name: tiger_paper_exact
+    slots: 2
+    experiments:
+      - name: loo_tiger_paper
+        module: tigerrec.cli
+        positional: [tiger]
+        result: results/loo_tiger_paper_constrained.json
+        params:
+          data: "{dataset}"
+          split: loo
+          sids: sids/loo_paper20k.npy
+          name: tiger_paper
+      - name: temporal_tiger_paper
+        module: tigerrec.cli
+        positional: [tiger]
+        result: results/temporal_tiger_paper_constrained.json
+        params:
+          data: "{dataset}"
+          split: temporal
+          sids: sids/temporal_paper20k.npy
+          name: tiger_paper

@@ -1,0 +1,65 @@
+group: beauty_sasrec
+dataset: data/beauty
+defaults:
+  module: tigerrec.cli
+  subcommand: sasrec
+  epochs: 200
+  patience: 15
+  bs: 256
+  lr: 0.001
+  wd: 0.01
+  max_len: 20
+  layers: 2
+  heads: 2
+
+experiments:
+  - name: "{split}_sasrec__d{d}_p{dropout}"
+    result: "results/{split}_sasrec__d{d}_p{dropout}.json"
+    params:
+      data: "{dataset}"
+      name: "sasrec__d{d}_p{dropout}"
+    grid:
+      split: [loo, temporal]
+      d_dropout:
+        - {d: 64, dropout: 0.2}
+        - {d: 64, dropout: 0.3}
+        - {d: 64, dropout: 0.5}
+        - {d: 128, dropout: 0.2}
+        - {d: 128, dropout: 0.3}
+        - {d: 128, dropout: 0.5}
+        - {d: 256, dropout: 0.2}
+        - {d: 256, dropout: 0.3}
+        - {d: 256, dropout: 0.5}
+        - {d: 32, dropout: 0.3}
+        - {d: 32, dropout: 0.5}
+        - {d: 32, dropout: 0.6}
+        - {d: 32, dropout: 0.7}
+        - {d: 64, dropout: 0.6}
+        - {d: 64, dropout: 0.7}
+        - {d: 128, dropout: 0.6}
+
+  - name: "{split}_sasrec_text__d{d}_p{dropout}"
+    result: "results/{split}_sasrec_text__d{d}_p{dropout}.json"
+    params:
+      data: "{dataset}"
+      name: "sasrec_text__d{d}_p{dropout}"
+      text: true
+    grid:
+      split: [loo, temporal]
+      d_dropout:
+        - {d: 64, dropout: 0.2}
+        - {d: 64, dropout: 0.3}
+        - {d: 64, dropout: 0.5}
+        - {d: 128, dropout: 0.2}
+        - {d: 128, dropout: 0.3}
+        - {d: 128, dropout: 0.5}
+        - {d: 256, dropout: 0.2}
+        - {d: 256, dropout: 0.3}
+        - {d: 256, dropout: 0.5}
+        - {d: 32, dropout: 0.3}
+        - {d: 32, dropout: 0.5}
+        - {d: 32, dropout: 0.6}
+        - {d: 32, dropout: 0.7}
+        - {d: 64, dropout: 0.6}
+        - {d: 64, dropout: 0.7}
+        - {d: 128, dropout: 0.6}

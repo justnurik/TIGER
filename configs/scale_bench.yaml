@@ -1,0 +1,19 @@
+group: scale_bench
+phases:
+  - name: catalog_scaling
+    gpus_limit: 1
+    slots: 1
+    experiments:
+      - name: bench
+        module: tigerrec.cli
+        positional: [bench]
+        result: results/scale.json
+        params:
+          items: [12101, 207600, 934057]
+          bs: 256
+          len: 20
+          d: 64
+          n_neg: 4096
+          beam: 50
+          reps: 10
+          out: results/scale.json

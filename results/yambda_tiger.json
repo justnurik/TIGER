@@ -1,0 +1,10 @@
+{
+ "name": "yambda_tiger",
+ "n_users": 4567,
+ "Recall@5": 0.0451,
+ "NDCG@5": 0.1071,
+ "Recall@10": 0.0615,
+ "NDCG@10": 0.0972,
+ "val_NDCG@10": 0.0948,
+ "steps": 50000
+}

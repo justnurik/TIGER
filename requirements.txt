@@ -1,0 +1,9 @@
+torch>=2.4
+lightning>=2.4
+transformers>=4.44
+sentence-transformers
+numpy
+scipy
+pyarrow
+pyyaml
+pytest

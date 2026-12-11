@@ -1,0 +1,8 @@
+{
+ "name": "yambda_personal_pop",
+ "n_users": 4567,
+ "Recall@5": 0.0774,
+ "NDCG@5": 0.2089,
+ "Recall@10": 0.1209,
+ "NDCG@10": 0.198
+}
